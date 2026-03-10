@@ -1,0 +1,18 @@
+algo: qlearn
+env_id: CartPole-v1
+seed: 0
+
+n_bins: [8, 8, 8, 8]
+v_max: 3.0
+omega_max: 3.5
+
+n_episodes: 2000
+alpha: 0.1
+gamma: 0.99
+
+eps_start: 1.0
+eps_min: 0.05
+eps_decay: 0.995
+
+eval_episodes: 100
+save_q_table: true
