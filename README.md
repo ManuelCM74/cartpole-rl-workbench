@@ -123,6 +123,12 @@ uv run python scripts/eval.py --config configs/dqn.yaml --checkpoint runs/dqn/<e
 uv run python scripts/plot_runs.py --input runs --window 20 --show-raw
 ```
 
+## Run Tests
+
+```bash
+uv run python -m unittest discover -s tests -v
+```
+
 ## Reproducibility Notes
 
 - Seeds are configurable in YAML and UI.

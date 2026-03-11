@@ -2,10 +2,17 @@ from __future__ import annotations
 
 import os
 import random
+from importlib import import_module
 
 import gymnasium as gym
 import numpy as np
-import torch
+
+
+def _maybe_import_torch():
+    try:
+        return import_module("torch")
+    except Exception:  # noqa: BLE001
+        return None
 
 
 def set_seed(seed: int) -> None:
@@ -14,6 +21,10 @@ def set_seed(seed: int) -> None:
 
     random.seed(seed)
     np.random.seed(seed)
+
+    torch = _maybe_import_torch()
+    if torch is None:
+        return
 
     torch.manual_seed(seed)
     if torch.cuda.is_available():
